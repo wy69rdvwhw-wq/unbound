@@ -27,9 +27,12 @@ jobs:
             -install_name @rpath/Unbound.dylib \
             Unbound.m \
             -o Unbound.dylib
+          codesign -f -s - Unbound.dylib
 
-      - name: Verify architecture
-        run: file Unbound.dylib
+      - name: Verify architecture and signature
+        run: |
+          file Unbound.dylib
+          codesign -dv Unbound.dylib
 
       - name: Upload Unbound.dylib
         uses: actions/upload-artifact@v4
